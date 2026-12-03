@@ -1,0 +1,7 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.coverage*
+coverage.xml
+build-info.txt

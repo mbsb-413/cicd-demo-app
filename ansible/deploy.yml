@@ -1,0 +1,28 @@
+---
+- name: Deploy student-app
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Start container
+      community.docker.docker_container:
+        name: student-app
+        image: "{{ image_name }}"
+        pull: never
+        state: started
+        restart_policy: on-failure
+        published_ports:
+          - "127.0.0.1:{{ app_port }}:8080"
+
+    - name: Check health
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ app_port }}/health"
+        status_code: 200
+      register: health
+      until:
+        - health.status == 200
+        - health.json is defined
+        - 'health.json == {"status": "ok"}'
+      retries: 10
+      delay: 2
