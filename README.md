@@ -112,3 +112,37 @@ Freelance Software & Systems Developer | Technical Writer
 ## 📚 License
 
 This project is licensed under the MIT License – see the `LICENSE` file for details.
+
+
+## Проверки и локальный запуск
+
+Установка зависимостей и запуск проверок:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/flake8 src tests
+.venv/bin/coverage run -m unittest discover -s tests -v
+.venv/bin/coverage xml -o coverage.xml
+```
+
+Сборка Docker-образа:
+
+```bash
+docker build -t student-app:test .
+```
+
+Проверка синтаксиса и запуск Ansible:
+
+```bash
+ansible-playbook ansible/deploy.yml --syntax-check -e "image_name=student-app:test app_port=18080"
+ansible-playbook ansible/deploy.yml -e "image_name=student-app:test app_port=18080"
+```
+
+Сервис доступен по адресу http://127.0.0.1:18080.
+
+Проверка HTTP-запросов:
+
+```bash
+curl --fail http://127.0.0.1:18080/health
+```
